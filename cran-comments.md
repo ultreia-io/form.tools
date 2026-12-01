@@ -1,25 +1,12 @@
 ## Check results
 
-R CMD check --as-cran for form.tools on:
+The local `R CMD check --as-cran` on Linux with R 4.6.2 reported 0 errors,
+1 warning and 0 notes. The incoming check reported that db.tools was
+unavailable from CRAN or Bioconductor and that two website links returned
+404. The package tests passed with the published form.model 0.8.0 archive.
 
-* Local computer: Linux (elementary OS 8), R 4.6.2.
-* GitHub Actions: Ubuntu, R 4.6.2 (release).
-* GitHub Actions: Ubuntu, R-devel (2026-11-10 r90874).
-* GitHub Actions: macOS, R 4.6.2 (release).
-* GitHub Actions: Windows, R 4.6.2 (release, UCRT).
+## Release summary
 
-CI results: 0 errors, 0 warnings, 1 NOTE on all four environments.
-
-The NOTE identifies this as a new submission.
-
-CI run: https://github.com/ultreia-io/form.tools/actions/runs/43020553214
-
-## First submission
-
-This is the first CRAN submission of form.tools.
-
-The package uses form.model, available on CRAN, to write and split Excel forms using their declared layouts and keys.
-
-It preserves template formatting and supporting workbook parts while keeping domain-specific rules in consumers.
-
-Thank you for reviewing this submission and for supporting the R open-source community.
+This version loads model tables from CSV and SQL and runs model-driven
+exports. It uses db.tools for database access and form.model for form
+definitions and workbook layouts.
