@@ -16,7 +16,6 @@ The files organize functions in one package namespace. You do not source each fi
 | `export-schema.R`      | Read and check YAML export configurations against the versioned schema. |
 | `write.R`              | Encode typed data and write forms using model-defined field names.      |
 | `workbook.R`           | Read XLSX parts and populate templates while preserving workbook parts. |
-| `arguments.R`          | Check function arguments.                                               |
 | `form.tools-package.R` | Provide package-level documentation.                                    |
 
 Workbook operations consume `form.model` through its public API.

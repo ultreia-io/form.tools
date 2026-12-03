@@ -17,7 +17,7 @@ reference:
   - title: Workbook operations
     contents: [split_form_workbook, write_form_workbook]
   - title: Package
-    contents: [form.tools-package, require_nonempty_string]
+    contents: [form.tools-package]
 articles:
   - title: Guides
     navbar: Guides
