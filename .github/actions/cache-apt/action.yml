@@ -21,7 +21,7 @@ runs:
         echo "r-version=$(Rscript -e 'cat(as.character(getRversion()))')" >> "$GITHUB_OUTPUT"
         . /etc/os-release
         echo "os-version=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"
-    - uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           /var/cache/apt/archives

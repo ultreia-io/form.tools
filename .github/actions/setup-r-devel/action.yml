@@ -18,14 +18,14 @@ runs:
         sudo chown "$(id -u):$(id -g)" /opt/R
         sudo chown "$(id -u):$(id -g)" /var/cache/apt/archives
     - name: Cache system downloads
-      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: /var/cache/apt/archives/*.deb
         key: apt-r-devel-${{ steps.identity.outputs.platform }}-${{ runner.arch }}-v1-${{ steps.identity.outputs.week }}
         restore-keys: apt-r-devel-${{ steps.identity.outputs.platform }}-${{ runner.arch }}-v1-
     - name: Restore daily R-devel
       id: r-cache
-      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           /opt/R/devel
@@ -43,11 +43,12 @@ runs:
         fi
     - name: Configure R-devel
       id: setup-r
-      uses: r-lib/actions/setup-r@v2.12.1
+      uses: r-lib/actions/setup-r@v2.14.0
       with:
         r-version: devel
         install-r: ${{ steps.r-cache.outputs.cache-hit != 'true' }}
         use-public-rspm: true
+        extra-repositories: https://cran.r-project.org
     - name: Record runtime dependencies for fresh runners
       if: steps.r-cache.outputs.cache-hit != 'true'
       shell: bash

@@ -1,3 +1,11 @@
+# form.tools 0.3.0
+
+* [feature] Load model tables from CSV files or SQL queries, with a db.tools backend for database connections.
+* [feature] Read versioned export plans, run row and field rules, and write the resulting workbook while preserving selected template cells.
+* [docs] Add runnable survey examples and publish the example resources in a versioned ZIP archive.
+* [dependencies] Require form.model 0.8.0 from its GitHub release.
+* [build] Show archive creation and R CMD check separately in CI. Check all four environments before release and make CRAN submission opt-in.
+
 # form.tools 0.2.0
 
 * [feature] Write typed data into empty forms using model-defined field names while preserving template formatting.

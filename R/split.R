@@ -43,10 +43,10 @@
 #' @export
 split_form_workbook <- function(path, model, root_sheet, template, directory,
                                 shared_sheets = character()) {
-  tool_text(root_sheet, "root_sheet")
-  tool_text(directory, "directory")
+  form.model::require_nonempty_string(root_sheet, "root_sheet")
+  form.model::require_nonempty_string(directory, "directory")
   model <- form.model::as_form_model(form.model::form_definition(model))
-  definitions <- form.model::form_sheets(model)
+  definitions <- form.model::get_form_sheets(model)
   if (!root_sheet %in% names(definitions)) stop("Unknown root sheet", call. = FALSE)
   root <- definitions[[root_sheet]]
   if (root$layout$kind != "table" || !length(root$primary_key) || !is.null(root$parent_key))

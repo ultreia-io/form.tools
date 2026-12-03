@@ -1,6 +1,6 @@
 writer_example <- function() {
   example <- survey_example()
-  definitions <- form.model::form_sheets(example$model)
+  definitions <- form.model::get_form_sheets(example$model)
   data <- lapply(definitions, function(definition) {
     columns <- lapply(definition$fields, function(field) switch(field$type,
       string = NA_character_, email = NA_character_, boolean = NA,
