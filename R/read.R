@@ -30,8 +30,8 @@
 #' @export
 read_form_tables <- function(model, queries_directory, table_loader, params = NULL) {
   model <- form.model::as_form_model(form.model::form_definition(model))
-  definitions <- form.model::form_sheets(model)
-  require_nonempty_string(queries_directory, "queries_directory")
+  definitions <- form.model::get_form_sheets(model)
+  form.model::require_nonempty_string(queries_directory, "queries_directory")
   if (!dir.exists(queries_directory)) stop("Query directory does not exist", call. = FALSE)
   if (!is.function(table_loader)) stop("table_loader must be a function", call. = FALSE)
   if (!is.null(params) && (!is.list(params) || is.data.frame(params)))
@@ -117,8 +117,8 @@ sql_table_loader <- function(connection) {
 #' @seealso [read_form_tables()]
 #' @export
 read_form_csv_tables <- function(form_model, directory) {
-  definitions <- form.model::form_sheets(form_model)
-  require_nonempty_string(directory, "directory")
+  definitions <- form.model::get_form_sheets(form_model)
+  form.model::require_nonempty_string(directory, "directory")
   if (!dir.exists(directory)) stop("CSV directory does not exist", call. = FALSE)
 
   tables <- lapply(names(definitions), function(sheet) {

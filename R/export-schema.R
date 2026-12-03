@@ -9,7 +9,7 @@
 #' export_schema()$contract_version
 #' @export
 export_schema <- function(version = "1.0.0") {
-  require_nonempty_string(version, "version")
+  form.model::require_nonempty_string(version, "version")
   if (!identical(version, "1.0.0"))
     abort_export_yaml("<schema>", "version", "unsupported schema version")
   read_export_yaml(export_yaml_resource("schema/export-1.0.0.yaml", "form.tools"))
@@ -81,8 +81,8 @@ abort_export_yaml <- function(resource, path, message) {
 #' @return Absolute file path.
 #' @keywords internal
 export_yaml_resource <- function(path, package) {
-  require_nonempty_string(path, "path")
-  require_nonempty_string(package, "package")
+  form.model::require_nonempty_string(path, "path")
+  form.model::require_nonempty_string(package, "package")
   if (grepl("^[/\\\\~]|^[A-Za-z]:|(^|[/\\\\])\\.\\.([/\\\\]|$)", path))
     abort_export_yaml(package, path, "expected a relative path without parent traversal")
   root <- system.file(package = package)
@@ -102,7 +102,7 @@ export_yaml_resource <- function(path, package) {
 #' @return Parsed YAML data.
 #' @keywords internal
 read_export_yaml <- function(path) {
-  require_nonempty_string(path, "path")
+  form.model::require_nonempty_string(path, "path")
   if (!file.exists(path) || dir.exists(path))
     abort_export_yaml(path, "$", "file does not exist or is not a regular file")
   tryCatch({

@@ -13,7 +13,7 @@
 #'   The source archive is unchanged; extracted files remain until caller cleanup.
 #' @keywords internal
 xlsx_read <- function(path, directory) {
-  require_nonempty_string(path, "workbook path")
+  form.model::require_nonempty_string(path, "workbook path")
   if (!file.exists(path) || dir.exists(path) || !grepl("[.]xlsx$", path, ignore.case = TRUE))
     stop("Expected an existing .xlsx file: ", path, call. = FALSE)
   path <- normalizePath(path, mustWork = TRUE)

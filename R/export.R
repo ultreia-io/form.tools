@@ -70,9 +70,9 @@
 #' run_form_export(survey_export_plan, survey_source_tables)$tables$observations
 #' @export
 prepare_form_export <- function(source_model, target_model, root_sheet, sheets, row_rules, field_rules) {
-  source <- form.model::form_sheets(form.model::as_form_model(form.model::form_definition(source_model)))
-  target <- form.model::form_sheets(form.model::as_form_model(form.model::form_definition(target_model)))
-  require_nonempty_string(root_sheet, "root_sheet")
+  source <- form.model::get_form_sheets(form.model::as_form_model(form.model::form_definition(source_model)))
+  target <- form.model::get_form_sheets(form.model::as_form_model(form.model::form_definition(target_model)))
+  form.model::require_nonempty_string(root_sheet, "root_sheet")
   if (!root_sheet %in% names(source) || source[[root_sheet]]$layout$kind != "table" ||
       is.null(source[[root_sheet]]$primary_key) || !is.null(source[[root_sheet]]$parent_key))
     stop("root_sheet must be a source table with a primary key and no parent", call. = FALSE)
@@ -96,7 +96,7 @@ prepare_form_export <- function(source_model, target_model, root_sheet, sheets, 
     writable <- writable_form_fields(target[[sheet_name]], preserve_fields, sheet_name)
     fields_from <- definition[["fields_from"]]
     if (!is.null(fields_from)) {
-      require_nonempty_string(fields_from, paste(sheet_name, "fields_from"))
+      form.model::require_nonempty_string(fields_from, paste(sheet_name, "fields_from"))
       if (target[[sheet_name]]$layout$kind != "cells")
         stop(sheet_name, ": fields_from requires a fixed-cell sheet", call. = FALSE)
       if (any(c("rows", "fields") %in% names(definition)))
@@ -298,12 +298,12 @@ apply_export_rule_defaults <- function(rule, field = NULL) {
 prepare_export_rule <- function(rule, anchor, source, target, rules, label, field = NULL) {
   export_mapping(rule, label)
   rule <- apply_export_rule_defaults(rule, field)
-  require_nonempty_string(rule$status, paste(label, "status"))
+  form.model::require_nonempty_string(rule$status, paste(label, "status"))
   if (!rule$status %in% EXPORT_DECLARATION_STATUSES)
     stop(label, ": unknown export status ", rule$status, call. = FALSE)
-  if (!is.null(rule$note) && !identical(rule$note, "")) require_nonempty_string(rule$note, paste(label, "note"))
+  if (!is.null(rule$note) && !identical(rule$note, "")) form.model::require_nonempty_string(rule$note, paste(label, "note"))
   if (rule$status != EXPORT_DECLARATION_STATUS_SPECIFIED) return(rule)
-  require_nonempty_string(rule$rule, paste(label, "rule"))
+  form.model::require_nonempty_string(rule$rule, paste(label, "rule"))
   if (!rule$rule %in% names(rules)) {
     kind <- if (is.null(field)) "row" else "field"
     stop(label, ": no registered ", kind, " rule ", rule$rule, call. = FALSE)
@@ -331,13 +331,13 @@ prepare_export_binding <- function(binding, anchor, source, target, label, defau
   export_mapping(binding, label)
   if (!is.null(binding$input)) {
     check_write_names(binding, "input", label)
-    require_nonempty_string(binding$input, label)
+    form.model::require_nonempty_string(binding$input, label)
     return(binding)
   }
   if (identical(binding$model, "target")) {
     check_write_names(binding, c("model", "sheet", "field"), label)
-    require_nonempty_string(binding$sheet, label)
-    require_nonempty_string(binding$field, label)
+    form.model::require_nonempty_string(binding$sheet, label)
+    form.model::require_nonempty_string(binding$field, label)
     definition <- target[[binding$sheet]]$fields[[binding$field]]
     if (is.null(definition)) stop(label, ": unknown target field", call. = FALSE)
     return(list(definition = definition))
@@ -345,17 +345,17 @@ prepare_export_binding <- function(binding, anchor, source, target, label, defau
   if (!all(names(binding) %in% c("sheet", "field", "fields", "within")))
     stop(label, ": unsupported source binding", call. = FALSE)
   if (!"sheet" %in% names(binding)) binding$sheet <- default_sheet
-  require_nonempty_string(binding$sheet, label)
+  form.model::require_nonempty_string(binding$sheet, label)
   if (!binding$sheet %in% names(source)) stop(label, ": unknown source sheet", call. = FALSE)
   field <- binding[["field"]]
   if (!is.null(field) && !is.null(binding$fields))
     stop(label, ": supply either field or fields", call. = FALSE)
-  if (!is.null(field)) require_nonempty_string(field, label)
+  if (!is.null(field)) form.model::require_nonempty_string(field, label)
   binding$columns <- unlist(c(field, binding$fields), use.names = FALSE)
   if (!all(binding$columns %in% names(source[[binding$sheet]]$fields)) || anyDuplicated(binding$columns))
     stop(label, ": unknown or repeated source fields", call. = FALSE)
   owner <- binding$within
-  if (!is.null(owner)) require_nonempty_string(owner, label)
+  if (!is.null(owner)) form.model::require_nonempty_string(owner, label)
   if (is.null(owner)) owner <- binding$sheet
   binding$up <- export_parent_path(source, anchor, owner, label)
   binding$down <- rev(export_parent_path(source, binding$sheet, owner, label))
@@ -529,7 +529,7 @@ evaluate_export_rows <- function(rule, source, root, inputs, context, layout) {
     problem <- NULL
     if (is.list(selected) && !is.data.frame(selected) &&
         identical(selected[["status"]], EXPORT_RESULT_STATUS_WARNING)) {
-      require_nonempty_string(selected$message, "row result message")
+      form.model::require_nonempty_string(selected$message, "row result message")
       problem <- export_problem(selected$status, selected$message, selected$details)
       selected <- selected$groups
     }
@@ -578,11 +578,11 @@ evaluate_export_field <- function(rule, source, group, inputs, context, field) {
     result <- rule$callback(arguments, context, rule$parameters)
     problem <- NULL
     if (is.list(result)) {
-      require_nonempty_string(result$status, "field result status")
+      form.model::require_nonempty_string(result$status, "field result status")
       if (result$status == EXPORT_RESULT_STATUS_OMITTED) return(list(value = missing))
       if (result$status != EXPORT_RESULT_STATUS_RESOLVED) {
         message <- if (is.null(result$message)) "" else result$message
-        if (!identical(message, "")) require_nonempty_string(message, "field result message")
+        if (!identical(message, "")) form.model::require_nonempty_string(message, "field result message")
         problem <- export_problem(result$status, message, result$details)
         if (result$status != EXPORT_RESULT_STATUS_WARNING) return(list(value = missing, problem = problem))
       }

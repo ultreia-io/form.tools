@@ -42,7 +42,7 @@
 #'   are removed on failure; no partial destination is published.
 #' @export
 write_form_workbook <- function(data, model, template, path, preserve_fields = list()) {
-  require_nonempty_string(path, "path")
+  form.model::require_nonempty_string(path, "path")
   if (!grepl("[.]xlsx$", path, ignore.case = TRUE)) stop("Output must be an .xlsx file", call. = FALSE)
   existing_link <- Sys.readlink(path)
   if (file.exists(path) || dir.exists(path) || (!is.na(existing_link) && nzchar(existing_link)))
@@ -51,7 +51,7 @@ write_form_workbook <- function(data, model, template, path, preserve_fields = l
   if (!dir.exists(destination_directory)) stop("Output parent must be a directory", call. = FALSE)
   path <- file.path(destination_directory, basename(path))
   model_definition <- form.model::as_form_model(form.model::form_definition(model))
-  sheet_definitions <- form.model::form_sheets(model_definition)
+  sheet_definitions <- form.model::get_form_sheets(model_definition)
   check_write_names(data, names(sheet_definitions), "data")
   export_mapping(preserve_fields, "preserve_fields")
   if (any(!names(preserve_fields) %in% names(sheet_definitions)))

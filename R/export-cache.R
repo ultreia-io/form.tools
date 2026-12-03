@@ -9,7 +9,7 @@
 #' @seealso [run_form_export()], [export_identity_cache_read()]
 #' @export
 export_identity_cache_write <- function(inputs, context, parameters) {
-  value <- require_nonempty_string(inputs$value, context$field)
+  value <- form.model::require_nonempty_string(inputs$value, context$field)
   cache <- context$identity_cache
   if (!is.environment(cache)) stop("The export run must provide an identity cache.", call. = FALSE)
   key <- export_identity_cache_build_key(inputs, context$field)
@@ -45,6 +45,6 @@ export_identity_cache_read <- function(inputs, context, parameters) {
 #' @keywords internal
 export_identity_cache_build_key <- function(inputs, field) {
   if (!"source_id" %in% names(inputs)) return(field)
-  source_id <- require_nonempty_string(inputs$source_id, "source_id")
+  source_id <- form.model::require_nonempty_string(inputs$source_id, "source_id")
   paste(field, source_id, sep = "/")
 }
