@@ -1,6 +1,6 @@
 Package: form.tools
 Title: Neutral Model-Driven Workbook Tools
-Version: 0.3.0
+Version: 0.4.0
 Authors@R:
     person("Tony", "Chemit", role = c("aut", "cre", "cph"),
            email = "dev@tchemit.fr",
