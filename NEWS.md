@@ -1,3 +1,8 @@
+# form.tools 0.4.0
+
+* [feature] Split workbooks by copying declared fixed-cell fields by address. Missing source cells are treated as empty, and extra cells do not block splitting.
+* [dependencies] Require form.model 0.9.0 from its GitHub tag.
+
 # form.tools 0.3.0
 
 * [feature] Load model tables from CSV files or SQL queries, with a db.tools backend for database connections.

@@ -118,3 +118,18 @@ test_that('orphan children are rejected before publishing', {
     'Missing parent keys')
   expect_false(dir.exists(output))
 })
+
+test_that('splitting reads declared fixed-cell addresses and allows other populated cells', {
+  example <- survey_example()
+  directory <- withr::local_tempdir()
+  definition <- form.model::form_definition(example$model)
+  definition$sheets$Metadata$fields <- list(comment = list(location = 'A40', type = 'string'))
+  model <- form.model::as_form_model(definition)
+  outputs <- split_form_workbook(example$source, model, 'Observations', example$template,
+    file.path(directory, 'split'), shared_sheets = 'Equipment')
+
+  expect_length(outputs$file, 3L)
+  value <- readxl::read_xlsx(outputs$file[[1L]], sheet = 'Metadata', range = 'A40:A40',
+    col_names = FALSE, col_types = 'text', .name_repair = 'minimal')
+  expect_identical(value[[1L]], NA_character_)
+})

@@ -14,11 +14,12 @@
 #' @return A data frame with `file`, `source_row`, and the root primary-key columns
 #'   prefixed with `key.`. Files are returned in source root-row order.
 #' @details The caller must validate structure beforehand. This operation rechecks
-#'   model consistency, required sheets, data extents, key completeness, uniqueness,
+#'   model consistency, required sheets, table extents, key completeness, uniqueness,
 #'   and parent existence. Business-rule findings do not prevent splitting.
 #'
-#'   Fixed-cell fields are copied to their declared locations. Tables retain source
-#'   row order and are compacted from the model's start row. Empty rows are omitted.
+#'   Fixed-cell fields are copied to their declared locations. Missing source cells
+#'   are treated as empty. Tables retain source row order and are compacted from
+#'   the model's start row. Empty table rows are omitted.
 #'   Unmodeled template sheets are retained; unmodeled source sheets are not copied.
 #'   The template must have no values or formulas in modeled table data regions.
 #'
@@ -82,11 +83,11 @@ split_form_workbook <- function(path, model, root_sheet, template, directory,
     sheet <- data[[name]]
     layout <- definition$layout
     occupied <- !vapply(sheet$values, xlsx_blank, logical(1)) | sheet$formulas
-    if (any(occupied & sheet$column > layout$column_count))
-      stop("Data outside declared columns in ", name, call. = FALSE)
-    if (!is.null(layout$row_count) && any(occupied & sheet$row > layout$row_count))
-      stop("Data outside declared rows in ", name, call. = FALSE)
     if (layout$kind == "table") {
+      if (any(occupied & sheet$column > layout$column_count))
+        stop("Data outside declared columns in ", name, call. = FALSE)
+      if (!is.null(layout$row_count) && any(occupied & sheet$row > layout$row_count))
+        stop("Data outside declared rows in ", name, call. = FALSE)
       selected <- sheet$row >= layout$start_row & sheet$column <= layout$column_count
       rows[[name]] <- sort(unique(sheet$row[selected & occupied]))
       check_template_table(patterns[[name]], definition, name)

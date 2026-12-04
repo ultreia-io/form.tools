@@ -37,11 +37,12 @@ Child records are selected through the model's parent keys in declaration order.
 }
 \details{
 The caller must validate structure beforehand. This operation rechecks
-model consistency, required sheets, data extents, key completeness, uniqueness,
+model consistency, required sheets, table extents, key completeness, uniqueness,
 and parent existence. Business-rule findings do not prevent splitting.
 
-Fixed-cell fields are copied to their declared locations. Tables retain source
-row order and are compacted from the model's start row. Empty rows are omitted.
+Fixed-cell fields are copied to their declared locations. Missing source cells
+are treated as empty. Tables retain source row order and are compacted from
+the model's start row. Empty table rows are omitted.
 Unmodeled template sheets are retained; unmodeled source sheets are not copied.
 The template must have no values or formulas in modeled table data regions.
 
