@@ -1,7 +1,7 @@
 csv_example_model <- function() {
   form.model::as_form_model(list(
     schema_version = "1.0.0",
-    form = list(id = "source", version = "1.0"),
+    form = list(id = "source", version = "1.0", kind = "tabular"),
     sheets = list(
       "source.trips" = list(
         layout = list(kind = "table", start_row = 2L), primary_key = list("id"),
