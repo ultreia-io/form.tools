@@ -38,8 +38,7 @@ or a list with \code{status}, optional \code{value},
 an intentional blank. Use \code{"warning"} with a value and a message to keep
 the value and record a non-blocking diagnostic. Other statuses produce
 diagnostics and leave the field blank.
-A missing value (\code{NULL} or scalar \code{NA}) leaves an optional field blank
-and produces a diagnostic for a mandatory field.}
+A missing value (\code{NULL} or scalar \code{NA}) leaves the target field blank.}
 }
 \value{
 A prepared plan for \code{\link[=run_form_export]{run_form_export()}}.

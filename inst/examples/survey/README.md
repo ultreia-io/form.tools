@@ -12,6 +12,6 @@ The **Load tables from SQL** guide runs the queries against an in-memory SQLite 
 
 The website bundles three resources from `form.model` for the workbook examples in **Getting started**.
 
-- `form.yaml`: the workbook form model.
+- `form-model.yaml`: the workbook form model.
 - `form.xlsx`: a populated workbook for splitting.
 - `form-empty.xlsx`: the matching template for writing and splitting.

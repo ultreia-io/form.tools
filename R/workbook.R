@@ -244,8 +244,7 @@ write_template_sheet <- function(pattern, definition, rows, destination, number_
   } else {
     start <- definition$layout$start_row
     last <- start + length(rows) - 1L
-    if (last > 1048576 || (!is.null(definition$layout$row_count) && last > definition$layout$row_count))
-      stop("Output exceeds declared worksheet extent", call. = FALSE)
+    if (last > 1048576) stop("Output exceeds the Excel row limit", call. = FALSE)
     for (i in seq_along(rows)) {
       if (keep_empty_rows) get_row(start + i - 1L)
       for (column in seq_along(definition$fields)) {

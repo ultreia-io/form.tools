@@ -14,7 +14,7 @@
 
 > `form.tools` performs operations on Excel forms using their form models.
 
-Read the [Terminology](https://ultreia-io.github.io/form.tools/articles/terminology.html) for the concepts used throughout this documentation.
+Read the [Terminology](https://ultreia-io.github.io/form.tools/terminology.html) for the concepts used throughout this documentation.
 
 A form is an Excel workbook used to collect data. Its form model describes the expected structure and rules in YAML.
 
@@ -43,12 +43,6 @@ Consumers supply the form model, source data and matching workbook templates.
 - Select related rows through primary and parent keys, including composite keys.
 - Copy fixed metadata and explicitly selected shared tables into every output.
 - Return a manifest of output paths and root keys; keep the source workbook and template unchanged.
-
-## Related packages
-
-- [db.tools](https://github.com/ultreia-io/db.tools) runs database queries, manages connections and restores H2 backups.
-- [form.model](https://github.com/ultreia-io/form.model) defines forms and prepares their reference lookups.
-- [form.validation](https://github.com/ultreia-io/form.validation) validates submitted forms and produces reports.
 
 ## Installation
 
@@ -86,6 +80,13 @@ Follow [Getting started][getting-started] for runnable survey examples.
 ## Guides
 
 - [Load tables from SQL](https://ultreia-io.github.io/form.tools/articles/sql-loading.html)
+- [Export specification](https://ultreia-io.github.io/form.tools/export-specification.html)
 - [Package resources](https://ultreia-io.github.io/form.tools/articles/resources.html): models, workbooks and SQL downloads.
 - [API reference](https://ultreia-io.github.io/form.tools/reference/index.html)
 - [Contributing](https://ultreia-io.github.io/form.tools/CONTRIBUTING.html) and [maintenance](https://ultreia-io.github.io/form.tools/DEVELOPMENT.html)
+
+## Related packages
+
+- [db.tools](https://github.com/ultreia-io/db.tools) runs database queries, manages connections and restores H2 backups.
+- [form.model](https://github.com/ultreia-io/form.model) defines forms and prepares their reference lookups.
+- [form.validation](https://github.com/ultreia-io/form.validation) validates submitted forms and produces reports.

@@ -26,7 +26,7 @@ test_that("export plans resolve row and field callbacks separately", {
   )
 })
 
-test_that("missing field results follow requiredness in the target model", {
+test_that("missing field results leave the target field blank", {
   source_model <- form.model::read_form_model(
     system.file("examples", "survey", "form-source.yaml", package = "form.tools"))
   required_definition <- form.model::form_definition(source_model)
@@ -55,12 +55,10 @@ test_that("missing field results follow requiredness in the target model", {
     expect_equal(nrow(optional$diagnostics), 0L)
 
     required <- export_count(required_model, callback)
-    expect_identical(required$tables$observations$count, NA_integer_)
-    expect_identical(required$diagnostics$field, "count")
-    expect_identical(required$diagnostics$status, "missing_value")
+    expect_identical(required, optional)
   }
 
-  unresolved <- export_count(source_model, function(inputs, context, parameters) {
+  unresolved <- export_count(required_model, function(inputs, context, parameters) {
     list(status = "unresolved", message = "Review the source value.")
   })
   expect_identical(unresolved$tables$observations$count, NA_integer_)
@@ -173,17 +171,15 @@ test_that("a META block writes caller values and preserves template fields", {
   expect_identical(as.Date(written_date, tz = "UTC"), date)
 })
 
-test_that("a META block distinguishes missing required fields from invalid values", {
+test_that("a META block leaves missing inputs blank and reports invalid values", {
   fixture <- metadata_export_fixture()
   missing <- run_form_export(fixture$plan, fixture$data,
     inputs = list(meta = list(comment = "   ", contact_email = NA_character_)))
 
   expect_identical(missing$tables$Metadata,
     data.frame(date = as.Date(NA_character_), contact_email = NA_character_, comment = NA_character_))
-  expect_identical(missing$diagnostics$field, "date")
-  expect_identical(missing$diagnostics$status, EXPORT_RESULT_STATUS_MISSING_VALUE)
-  expect_match(missing$diagnostics$message, "inputs.meta.date", fixed = TRUE)
-  expect_false(missing$ready_to_write)
+  expect_equal(nrow(missing$diagnostics), 0L)
+  expect_true(missing$ready_to_write)
 
   invalid <- run_form_export(fixture$plan, fixture$data,
     inputs = list(meta = list(date = "2026-11-25", comment = c("One", "Two"))))

@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-Read the [Terminology](terminology.html) for the concepts used in this guide.
+Read the [Terminology](https://ultreia-io.github.io/form.tools/terminology.html) for the concepts used in this guide.
 
 
 ## About this guide
@@ -27,24 +27,26 @@ Each output contains one observation and all fixed metadata, even when identifie
 ```{r split}
 # Load the workbook operations.
 library(form.tools)
-# Locate the installed example resources.
-example_directory <- system.file("examples", "survey", package = "form.model")
-# Load the requested form model.
-form_model_definition <- form.model::read_form_model(file.path(example_directory, "form.yaml"))
-# Choose a temporary location for this example.
-output_directory <- tempfile("survey-by-observation-")
-# Split the input form into one output per root record.
-split_manifest <- split_form_workbook(
-  file.path(example_directory, "form.xlsx"), form_model_definition,
-  root_sheet = "Observations",
-  template = file.path(example_directory, "form-empty.xlsx"),
-  directory = output_directory,
-  shared_sheets = "Equipment"
+example_directory <- system.file(
+  "examples", "survey", package = "form.model", mustWork = TRUE
 )
-# Display the output paths and their root record keys.
-split_manifest
-# Remove the temporary files created by this example.
-unlink(output_directory, recursive = TRUE)
+survey_model <- form.model::read_form_model(file.path(example_directory, "form-model.yaml"))
+
+local({
+  output_directory <- tempfile("survey-by-observation-", tmpdir = tempdir())
+  on.exit(unlink(output_directory, recursive = TRUE))
+
+  split_manifest <- split_form_workbook(
+    file.path(example_directory, "form.xlsx"), survey_model,
+    root_sheet = "Observations",
+    template = file.path(example_directory, "form-empty.xlsx"),
+    directory = output_directory,
+    shared_sheets = "Equipment"
+  )
+
+  # Display the output filenames and their root record keys.
+  transform(split_manifest, file = basename(file))
+})
 ```
 
 Output filenames retain the original basename and append the root primary-key values in model order.
@@ -85,7 +87,7 @@ Source formulas contribute cached values only. Excel errors and formulas without
 Template formulas outside modeled fields are retained; the output requests recalculation when opened in Excel.
 R does not recalculate formulas.
 
-The output directory must be new, with an existing parent directory.
+Supply a new output directory with an existing parent directory.
 All output files are prepared before the directory is published; failures leave no partial output directory.
 Neither the input workbook nor the template is modified.
 
@@ -97,9 +99,11 @@ Column and sheet order may differ from the form model. Fixed-cell sheets need on
 
 ```{r write}
 # Locate the installed survey resources.
-writer_example_directory <- system.file("examples", "survey", package = "form.model")
+writer_example_directory <- system.file(
+  "examples", "survey", package = "form.model", mustWork = TRUE
+)
 # Load the form model that defines the destination cells and columns.
-writer_form_model <- form.model::read_form_model(file.path(writer_example_directory, "form.yaml"))
+writer_form_model <- form.model::read_form_model(file.path(writer_example_directory, "form-model.yaml"))
 # Prepare the single metadata record with a Date column.
 writer_metadata <- data.frame(submission = "001", date = as.Date("2026-11-11"),
   contact_email = "survey@example.org", comment = "Example survey")
@@ -122,13 +126,16 @@ writer_notes <- data.frame(station = character(), observation_id = character(), 
 writer_sheet_data <- list(Metadata = writer_metadata, Observations = writer_observations,
   Samples = writer_samples, Measurements = writer_measurements, Equipment = writer_equipment,
   Notes = writer_notes)
-# Choose a new output path in an existing directory.
-writer_output_path <- tempfile("survey-written-", fileext = ".xlsx")
-# Populate the empty form without modifying the template.
-write_form_workbook(writer_sheet_data, writer_form_model,
-  template = file.path(writer_example_directory, "form-empty.xlsx"), path = writer_output_path)
-# Remove the form created by this example.
-unlink(writer_output_path)
+local({
+  writer_output_path <- tempfile("survey-written-", tmpdir = tempdir(), fileext = ".xlsx")
+  on.exit(unlink(writer_output_path))
+
+  write_form_workbook(
+    writer_sheet_data, writer_form_model,
+    template = file.path(writer_example_directory, "form-empty.xlsx"),
+    path = writer_output_path
+  )
+})
 ```
 
 Use character columns for text, logical columns for Booleans, `Date` for dates and `POSIXct` for date-times.

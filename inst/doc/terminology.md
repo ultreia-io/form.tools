@@ -1,11 +1,4 @@
----
-title: "Terminology"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{Terminology}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
----
+# Terminology
 
 ## Main concepts
 

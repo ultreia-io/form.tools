@@ -23,8 +23,7 @@
 #'   an intentional blank. Use `"warning"` with a value and a message to keep
 #'   the value and record a non-blocking diagnostic. Other statuses produce
 #'   diagnostics and leave the field blank.
-#'   A missing value (`NULL` or scalar `NA`) leaves an optional field blank
-#'   and produces a diagnostic for a mandatory field.
+#'   A missing value (`NULL` or scalar `NA`) leaves the target field blank.
 #' @return A prepared plan for [run_form_export()].
 #' @details Both callback types receive `inputs`, `context` and `parameters`.
 #'   Row declarations use `row_rules`, and field declarations use `field_rules`.
@@ -247,12 +246,10 @@ evaluate_export_input_block <- function(declaration, inputs, context) {
       next
     }
     table[[name]] <- export_missing_value(field$type)
-    if (missing && !isTRUE(field$mandatory)) next
+    if (missing) next
     label <- paste0("inputs.", section, ".", name)
-    problem <- if (missing)
-      export_problem(EXPORT_RESULT_STATUS_MISSING_VALUE, paste(label, "is required")) else
-      export_problem(EXPORT_RESULT_STATUS_INVALID_VALUE,
-        paste(label, "must contain one value of type", field$type))
+    problem <- export_problem(EXPORT_RESULT_STATUS_INVALID_VALUE,
+      paste(label, "must contain one value of type", field$type))
     context$field <- name
     diagnostics[[length(diagnostics) + 1L]] <-
       export_diagnostic(context, list(rule = "fields_from"), problem)
@@ -589,11 +586,8 @@ evaluate_export_field <- function(rule, source, group, inputs, context, field) {
       result <- result$value
     }
     if (is.null(problem) && (is.null(result) || (is.atomic(result) && length(result) == 1L &&
-        is.na(result) && !(is.numeric(result) && is.nan(result))))) {
-      problem <- if (isTRUE(field$mandatory))
-        export_problem(EXPORT_RESULT_STATUS_MISSING_VALUE, "Rule returned no value")
-      return(list(value = missing, problem = problem))
-    }
+        is.na(result) && !(is.numeric(result) && is.nan(result)))))
+      return(list(value = missing))
     if (!export_scalar(result, type))
       stop("Field rule must return one value of type ", type)
     list(value = result, problem = problem)

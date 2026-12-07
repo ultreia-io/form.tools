@@ -42,7 +42,7 @@ workbook_resources_directory <- system.file("examples", "survey", package = "for
 # Describe the packaged SQL files and the shared workbook resources.
 resources <- data.frame(
   File = c("form-source.yaml", "export.yaml", "queries/surveys.sql", "queries/observations.sql", "README.md",
-    "form.yaml", "form.xlsx", "form-empty.xlsx"),
+    "form-model.yaml", "form.xlsx", "form-empty.xlsx"),
   Package = c(rep("form.tools", 5L), rep("form.model", 3L)),
   Purpose = c("Source table model for SQL loading.", "Row and field rules for an export preview.",
     "Select the requested survey.",

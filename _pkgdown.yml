@@ -20,30 +20,49 @@ reference:
     contents: [form.tools-package]
 articles:
   - title: Guides
-    navbar: Guides
-    contents: [terminology, form.tools, sql-loading, resources]
+    contents:
+      - form.tools
+      - sql-loading
+  - title: Docs
+    contents:
+      - resources
+
 navbar:
   structure:
-    left: [intro, reference, articles, news, coverage, community]
-    right: [search, github, lightswitch]
+    left:
+      - docs
+      - guides
+      - reference
+      - news
+      - coverage
+      - community
+    right:
+      - search
+      - github
+      - lightswitch
   components:
-    articles:
-      text: Articles
+    docs:
+      text: Docs
       menu:
         - text: Terminology
-          href: articles/terminology.html
+          href: terminology.html
+        - text: Export specification
+          href: export-specification.html
+        - text: Package resources
+          href: articles/resources.html
+    guides:
+      text: Guides
+      menu:
         - text: Getting started
           href: articles/form.tools.html
         - text: Load tables from SQL
           href: articles/sql-loading.html
-        - text: Package resources
-          href: articles/resources.html
+    reference:
+      text: R API
+      href: reference/index.html
     coverage:
       text: Coverage
       href: https://app.codecov.io/gh/ultreia-io/form.tools
-    intro:
-      text: Getting started
-      href: articles/form.tools.html
     community:
       text: Community
       menu:
@@ -55,6 +74,7 @@ navbar:
           href: SECURITY.html
         - text: Code of conduct
           href: CODE_OF_CONDUCT.html
+
 # Avoid repository-discovery HTTP requests; all navigation links are explicit.
 home:
   sidebar: false

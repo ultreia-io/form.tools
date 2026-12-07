@@ -4,7 +4,7 @@ survey_example <- function() {
   # Resolve one filename from the installed example directory.
   resource <- function(name) form.model::resolve_package_resource_path(paste0('examples/survey/', name), 'form.model')
   list(source = resource('form.xlsx'), template = resource('form-empty.xlsx'),
-       model = form.model::read_form_model(resource('form.yaml')))
+       model = form.model::read_form_model(resource('form-model.yaml')))
 }
 
 #' Read example records independently of the splitter

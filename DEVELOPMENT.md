@@ -67,10 +67,8 @@ Website builds use `pkgdown`, `RSQLite` and `zip`, declared in `Config/Needs/web
 Run from the package root with website dependencies installed:
 
 ``` r
-# Prepare example downloads and the licence from their source files.
-source("tools/prepare-site-assets.R")
 # Build the website with pkgdown.
-pkgdown::build_site()
+source("tools/build-site.R")
 ```
 
 The preparation replaces ignored `pkgdown/assets/` copies; the survey files remain in `form.model`'s `inst/examples/`.

@@ -1,3 +1,10 @@
+# form.tools 0.5.0
+
+* [dependencies] Require form.model 0.10.0.
+* [feature] Leave missing export values blank and report conversion failures.
+* [feature] Require an explicit output directory when splitting a workbook.
+* [docs] Publish the export specification and its schema.
+
 # form.tools 0.4.0
 
 * [feature] Split workbooks by copying declared fixed-cell fields by address. Missing source cells are treated as empty, and extra cells do not block splitting.

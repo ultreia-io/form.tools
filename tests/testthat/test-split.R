@@ -87,6 +87,18 @@ test_that('a populated survey template cannot silently add records', {
   expect_false(dir.exists(output))
 })
 
+test_that('splitting requires an explicit output directory', {
+  example <- survey_example()
+  directory <- withr::local_tempdir()
+  withr::local_dir(directory)
+
+  expect_snapshot(error = TRUE, cran = TRUE, {
+    split_form_workbook(example$source, example$model, "Observations",
+      example$template, shared_sheets = "Equipment")
+  })
+  expect_identical(list.files(all.files = TRUE, no.. = TRUE), character())
+})
+
 test_that('existing output files and directories are never overwritten', {
   example <- survey_example()
   directory <- withr::local_tempdir()
