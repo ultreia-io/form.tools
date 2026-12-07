@@ -3,6 +3,7 @@ schema_version: "1.0.0"
 form:
   id: survey-source
   version: "1.0"
+  kind: tabular
 sheets:
   surveys:
     layout: {kind: table, start_row: 2}
