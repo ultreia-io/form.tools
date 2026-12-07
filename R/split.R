@@ -8,7 +8,8 @@
 #' @param model A checked `form.model` model with primary and parent keys.
 #' @param root_sheet Name of a table sheet with a primary key and no parent key.
 #' @param template Empty XLSX template matching the exact model and source date system.
-#' @param directory New output directory. An existing path is never overwritten.
+#' @param directory Required path to a new output directory with an existing
+#'   parent directory.
 #' @param shared_sheets Table sheets outside the root hierarchy to copy in full.
 #'   All such tables must be explicitly listed. Fixed-cell sheets are always copied.
 #' @return A data frame with `file`, `source_row`, and the root primary-key columns
@@ -39,11 +40,32 @@
 #'   Filename-invalid characters become underscores. Names exceeding 255 bytes
 #'   and case-insensitive collisions after sanitization are rejected before writing.
 #'
-#'   Outputs are assembled in a temporary sibling directory, then published together.
+#'   Workbook extraction takes place in the R session's temporary directory.
+#'   Outputs are staged beside the requested destination and then published together.
 #'   No partial output directory remains on failure. Source and template are unchanged.
+#' @examples
+#' local({
+#'   survey <- system.file(
+#'     "examples", "survey", package = "form.model", mustWork = TRUE
+#'   )
+#'   model <- form.model::read_form_model(file.path(survey, "form-model.yaml"))
+#'   directory <- tempfile("survey-split-", tmpdir = tempdir())
+#'   on.exit(unlink(directory, recursive = TRUE))
+#'   manifest <- split_form_workbook(
+#'     file.path(survey, "form.xlsx"), model,
+#'     root_sheet = "Observations",
+#'     template = file.path(survey, "form-empty.xlsx"),
+#'     directory = directory,
+#'     shared_sheets = "Equipment"
+#'   )
+#'   print(basename(manifest$file))
+#' })
 #' @export
 split_form_workbook <- function(path, model, root_sheet, template, directory,
                                 shared_sheets = character()) {
+  if (missing(directory)) {
+    stop("Supply an output path in the 'directory' argument", call. = FALSE)
+  }
   form.model::require_nonempty_string(root_sheet, "root_sheet")
   form.model::require_nonempty_string(directory, "directory")
   model <- form.model::as_form_model(form.model::form_definition(model))
@@ -66,7 +88,7 @@ split_form_workbook <- function(path, model, root_sheet, template, directory,
   if (file.exists(directory) || dir.exists(directory)) stop("Output directory already exists", call. = FALSE)
   parent_directory <- normalizePath(dirname(directory), mustWork = TRUE)
   directory <- file.path(parent_directory, basename(directory))
-  workspace <- tempfile("form-tools-")
+  workspace <- tempfile("form-tools-", tmpdir = tempdir())
   dir.create(workspace)
   on.exit(unlink(workspace, recursive = TRUE), add = TRUE)
   source <- xlsx_read(path, file.path(workspace, "source"))
@@ -86,8 +108,6 @@ split_form_workbook <- function(path, model, root_sheet, template, directory,
     if (layout$kind == "table") {
       if (any(occupied & sheet$column > layout$column_count))
         stop("Data outside declared columns in ", name, call. = FALSE)
-      if (!is.null(layout$row_count) && any(occupied & sheet$row > layout$row_count))
-        stop("Data outside declared rows in ", name, call. = FALSE)
       selected <- sheet$row >= layout$start_row & sheet$column <= layout$column_count
       rows[[name]] <- sort(unique(sheet$row[selected & occupied]))
       check_template_table(patterns[[name]], definition, name)

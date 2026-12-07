@@ -22,7 +22,8 @@ split_form_workbook(
 
 \item{template}{Empty XLSX template matching the exact model and source date system.}
 
-\item{directory}{New output directory. An existing path is never overwritten.}
+\item{directory}{Required path to a new output directory with an existing
+parent directory.}
 
 \item{shared_sheets}{Table sheets outside the root hierarchy to copy in full.
 All such tables must be explicitly listed. Fixed-cell sheets are always copied.}
@@ -62,6 +63,25 @@ root primary-key values in model order, separated by underscores, then \code{.xl
 Filename-invalid characters become underscores. Names exceeding 255 bytes
 and case-insensitive collisions after sanitization are rejected before writing.
 
-Outputs are assembled in a temporary sibling directory, then published together.
+Workbook extraction takes place in the R session's temporary directory.
+Outputs are staged beside the requested destination and then published together.
 No partial output directory remains on failure. Source and template are unchanged.
+}
+\examples{
+local({
+  survey <- system.file(
+    "examples", "survey", package = "form.model", mustWork = TRUE
+  )
+  model <- form.model::read_form_model(file.path(survey, "form-model.yaml"))
+  directory <- tempfile("survey-split-", tmpdir = tempdir())
+  on.exit(unlink(directory, recursive = TRUE))
+  manifest <- split_form_workbook(
+    file.path(survey, "form.xlsx"), model,
+    root_sheet = "Observations",
+    template = file.path(survey, "form-empty.xlsx"),
+    directory = directory,
+    shared_sheets = "Equipment"
+  )
+  print(basename(manifest$file))
+})
 }
