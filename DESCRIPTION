@@ -20,7 +20,7 @@ Depends: R (>= 4.1.0)
 Imports: DBI, db.tools (>= 0.1.2), form.model (>= 0.10.0), xml2, yaml, zip
 Suggests: knitr, readxl, rmarkdown, RSQLite, testthat (>= 3.0.0), withr
 Remotes: ultreia-io/db.tools@0.1.2,
-    ultreia-io/form.model@0.10.0
+    ultreia-io/form.model@0.11.0
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
