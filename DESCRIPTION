@@ -19,7 +19,7 @@ Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: DBI, db.tools (>= 0.1.2), form.model (>= 0.10.0), xml2, yaml, zip
 Suggests: knitr, readxl, rmarkdown, RSQLite, testthat (>= 3.0.0), withr
-Remotes: ultreia-io/db.tools@0.1.2,
+Remotes: ultreia-io/db.tools@*release,
     ultreia-io/form.model@*release
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
