@@ -1,3 +1,8 @@
+# form.tools 0.6.0
+
+* [dependencies] Install form.model from its latest GitHub release.
+* [dependencies] Install db.tools from its latest GitHub release.
+
 # form.tools 0.5.1
 
 * [dependencies] Install form.model from its 0.11.0 GitHub release.
