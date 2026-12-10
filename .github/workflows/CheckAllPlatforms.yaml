@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   check:
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/Build.yaml
     with:
       ref: ${{ inputs.ref || github.sha }}

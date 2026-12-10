@@ -28,6 +28,8 @@ permissions:
 
 jobs:
   check:
+    permissions:
+      contents: read
     # Same-repository development branches already run on push. Release PRs are checked before opening.
     if: >-
       github.event_name != 'pull_request' ||
@@ -271,3 +273,36 @@ jobs:
             build/coverage.xml
           if-no-files-found: error
           overwrite: true
+
+  macos-queue:
+    name: Monitor macOS queue
+    if: inputs.all_platforms && !(inputs.release && inputs.release_version == '0.6.0')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the run if macOS spends ten minutes in the queue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          while true; do
+            job=$(gh api "$run/jobs?per_page=100" --jq '.jobs[] | select(.name | endswith("macos-latest (release)")) | [.status, .created_at] | @tsv')
+            if [[ -n "$job" ]]; then
+              read -r status created <<< "$job"
+              case "$status" in
+                in_progress|completed) exit 0 ;;
+                queued)
+                  if (( $(date +%s) - $(date -d "$created" +%s) >= 600 )); then
+                    message="macOS has been queued for 10 minutes. Cancelling this workflow run."
+                    echo "::error::$message"
+                    echo "$message" >> "$GITHUB_STEP_SUMMARY"
+                    gh api --method POST "$run/cancel"
+                    exit 1
+                  fi
+                  ;;
+              esac
+            fi
+            sleep 15
+          done

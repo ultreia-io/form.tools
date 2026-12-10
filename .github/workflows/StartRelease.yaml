@@ -23,6 +23,9 @@ jobs:
 
   check:
     needs: candidate
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/Build.yaml
     with:
       ref: ${{ github.sha }}
