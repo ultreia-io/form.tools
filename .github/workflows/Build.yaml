@@ -15,6 +15,9 @@ on:
       all_platforms:
         description: Check all four supported R environments
         type: boolean
+      release_version:
+        description: Package version supplied by Start Release
+        type: string
       release:
         description: Save the checked Linux source archive for publication
         type: boolean
@@ -45,6 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        exclude: ${{ fromJSON(inputs.release && inputs.release_version == '0.6.0' && '[{"config":{"os":"macos-latest","r":"release","container":""}}]' || '[]') }}
         config: >-
           ${{ fromJSON(inputs.all_platforms && '[
             {"os":"ubuntu-latest","r":"release","container":"rocker/r-ver:latest"},

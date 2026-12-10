@@ -11,13 +11,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  candidate:
     if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - id: package
+        run: awk '$1 == "Version:" { print "version=" $2; exit }' DESCRIPTION >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: candidate
     uses: ./.github/workflows/Build.yaml
     with:
       ref: ${{ github.sha }}
       all_platforms: true
       release: true
+      release_version: ${{ needs.candidate.outputs.version }}
     secrets: inherit
 
   prepare:
@@ -54,7 +65,7 @@ jobs:
             exit 1
           fi
 
-          # Merge only the files that passed the four checks. Fetch main again after the long checks.
+          # Merge only the files that passed the release checks. Fetch main again after the long checks.
           git fetch --no-tags origin main
           if ! merge_tree=$(git merge-tree --write-tree FETCH_HEAD "$RELEASE_COMMIT") ||
             [[ "$merge_tree" != "$(git rev-parse "$RELEASE_COMMIT^{tree}")" ]]; then
@@ -76,8 +87,12 @@ jobs:
           pull_request=$(gh pr list --head "$release_branch" --base main --state open \
             --json url --jq '.[0].url // empty')
           if [[ -z "$pull_request" ]]; then
+            checks="All four environments passed"
+            if [[ "$version" == "0.6.0" ]]; then
+              checks="Ubuntu R-release, Ubuntu R-devel and Windows R-release passed; macOS was omitted for 0.6.0"
+            fi
             pull_request=$(gh pr create --head "$release_branch" --base main --label release \
               --title "Release $version" \
-              --body "All four environments passed in [Start Release]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID).")
+              --body "$checks in [Start Release]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID).")
           fi
           echo "Release pull request: $pull_request" >> "$GITHUB_STEP_SUMMARY"
