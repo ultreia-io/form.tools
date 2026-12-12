@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-Read the [Terminology](https://ultreia-io.github.io/form.tools/terminology.html) for the concepts used in this guide.
+Read the [Terminology](https://ultreia-io.github.io/form.tools/01-terminology.html) for the concepts used in this guide.
 
 
 ## About this guide
@@ -156,4 +156,4 @@ The writer checks names, R types and writable positions. It does not check requi
 
 Validate the populated form separately before treating it as a valid submission.
 
-Download the model and both workbooks from [Package resources](resources.html).
+Download the model and both workbooks from [Example files and schemas](https://ultreia-io.github.io/form.tools/03-example-files-and-schemas.html).

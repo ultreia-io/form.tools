@@ -49,7 +49,7 @@ The caller installs its DBI driver and may use `db.tools::db_connect_from_yaml()
 
 For a consistent snapshot, the caller chooses suitable transaction isolation and wraps the complete read.
 
-Download the source model and queries from [Package resources](resources.html).
+Download the source model and queries from [Example files and schemas](https://ultreia-io.github.io/form.tools/03-example-files-and-schemas.html).
 
 ## Consumer backends
 

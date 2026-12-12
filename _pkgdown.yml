@@ -23,9 +23,6 @@ articles:
     contents:
       - form.tools
       - sql-loading
-  - title: Docs
-    contents:
-      - resources
 
 navbar:
   structure:
@@ -44,12 +41,12 @@ navbar:
     docs:
       text: Docs
       menu:
-        - text: Terminology
-          href: terminology.html
-        - text: Export specification
-          href: export-specification.html
-        - text: Package resources
-          href: articles/resources.html
+        - text: 01 - Terminology
+          href: 01-terminology.html
+        - text: 02 - Export specification
+          href: 02-export-specification.html
+        - text: 03 - Example files and schemas
+          href: 03-example-files-and-schemas.html
     guides:
       text: Guides
       menu:
@@ -70,6 +67,8 @@ navbar:
           href: CONTRIBUTING.html
         - text: Maintainer guide
           href: DEVELOPMENT.html
+        - text: CI workflows
+          href: CI.html
         - text: Security policy
           href: SECURITY.html
         - text: Code of conduct

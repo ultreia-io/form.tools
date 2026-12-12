@@ -40,19 +40,10 @@ Rscript tools/check.R
 
 This generates documentation, runs tests, builds and checks the archive with `--as-cran`, then builds the website.
 
-Local and CI checks share the CRAN mirror settings in `tools/check.Renviron`.
+Local and CI checks share the CRAN mirror settings in `tools/check.Renviron`. CI fails on errors, warnings, or an incomplete check.
 
-Local verification and CI run `R CMD check --as-cran`, including CRAN incoming checks.
-
-CI skips remote incoming checks while `db.tools` comes from GitHub and the new article URLs await deployment.
-
-**Build** runs one Linux R-release job for development pushes and ordinary PRs.
-
-It measures coverage with `covr` and uploads it to Codecov.
-
-Run **Actions → Check All Platforms** for Linux with R release and R-devel, macOS, and Windows.
-
-The README coverage badges link to the Codecov report. Website builds do not run coverage checks.
+See [CI workflows](https://github.com/ultreia-io/form.tools/blob/develop/.github/CI.md) for the triggers, artifacts and diagram of each of the eight workflows.
+The README links to the coverage reports for `develop` and `main`.
 
 Archives and check output stay in `build/`.
 
@@ -71,13 +62,10 @@ Run from the package root with website dependencies installed:
 source("tools/build-site.R")
 ```
 
-The preparation replaces ignored `pkgdown/assets/` copies; the survey files remain in `form.model`'s `inst/examples/`.
+The site build publishes the files listed in [Example files and schemas](https://ultreia-io.github.io/form.tools/03-example-files-and-schemas.html).
+It combines the SQL and export examples from `inst/examples/survey/` with the workbook model and templates installed by `form.model`.
 
-Source-model and SQL examples are tracked in this package's `inst/examples/survey/` directory.
-
-The Package resources article links every file and the `form.tools-resources-<version>.zip` archive.
-
-The ZIP combines both packages' example files under `examples/survey/`.
+The stable download `form.tools-resources.zip` and its versioned copy `form.tools-resources-<version>.zip` contain the same `examples/survey/` and `schema/` directories.
 
 ## GitHub Release
 
@@ -90,19 +78,18 @@ The ZIP combines both packages' example files under `examples/survey/`.
 
 2. **Start the release on GitHub:**
 
-   1. Open **Actions → Start Release**.
+   1. Open **Actions → Release - Start**.
    2. Click **Run workflow**, select `develop`, then click **Run workflow** to confirm.
-   3. The workflow checks the selected commit on all four environments and saves the checked Linux archive.
-   4. After all four checks pass, it opens the release PR at the checked commit.
+   3. Wait for Release - Start to confirm the checks, record the `checked-package` artifact ID and open the release PR.
 
 3. **Merge the release PR:**
 
-   1. Review the release PR and merge it. Its checks already passed in **Start Release**.
-   2. Merging starts **Publish Release**, which verifies that the merged files match the checked candidate.
+   1. Review the release PR and click **Merge pull request**, then **Confirm merge**.
+   2. Merging automatically starts the **Release - Finish** workflow.
 
-**Publish Release** publishes the checked archive and checksum, then deploys the documentation.
-
-If the merge changes the checked files, update `develop` and rerun **Start Release** before merging a new PR.
+**Release - Finish** verifies that the merged files match the checked commit. It publishes the checked
+R package (`.tar.gz`) and its checksum file (`.tar.gz.sha256`) on GitHub and deploys the documentation.
+Set the repository Actions variable `SUBMIT_TO_CRAN` to `true` to submit the same package to CRAN.
 
 ### Enable CRAN submission
 
@@ -136,7 +123,7 @@ devtools::check(args = "--as-cran", manual = TRUE, remote = TRUE, error_on = "wa
 devtools::submit_cran()
 ```
 
-This manual route rebuilds from the release tag. CI submits the existing GitHub archive unchanged.
+This manual route rebuilds from the release tag. CI submits the package published on GitHub.
 
 Confirm CRAN's email, then wait for its checks and response.
 
