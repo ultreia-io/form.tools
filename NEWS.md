@@ -1,3 +1,9 @@
+# form.tools 0.7.0
+
+* [dependencies] Require form.model 0.13.0 and db.tools 0.2.0.
+* [docs] Group the terminology, export specification and example downloads under Docs. The survey ZIP now includes both YAML schemas.
+* [build] Reuse the package checked on Linux across platform checks, site deployment and releases.
+
 # form.tools 0.6.0
 
 * [dependencies] Install form.model from its latest GitHub release.

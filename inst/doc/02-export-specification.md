@@ -1,4 +1,4 @@
-# Export specification
+# 02 - Export specification
 
 An export configuration describes how to produce target rows and field values from a source model, source records and caller inputs. The source and target models define their own sheets, fields and relationships. The export file binds named R callbacks to the target sheets and fields.
 
@@ -273,4 +273,4 @@ The engine reports callback errors or incompatible results as diagnostics. A res
 
 ## 9 What’s next? {#whats-next}
 
-See the [package resources](articles/resources.html) for the survey models, queries and workbook templates, and the [export API](reference/prepare_form_export.html) for callback contracts.
+See the [example files and schemas](03-example-files-and-schemas.html) for the survey models, queries and workbook templates, and the [export API](reference/prepare_form_export.html) for callback contracts.
